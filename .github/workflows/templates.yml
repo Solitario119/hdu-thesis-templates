@@ -25,7 +25,7 @@ jobs:
       - name: 安装 TeX Live
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-bibtex-extra fonts-texgyre
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-bibtex-extra texlive-fonts-recommended fonts-texgyre
       - name: 编译四种学位配置
         working-directory: latex
         run: |
