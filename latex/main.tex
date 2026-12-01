@@ -1,0 +1,23 @@
+% !TeX program = xelatex
+\documentclass{hdu-thesis}
+\input{profile}
+\begin{document}
+% 在 Word 中填写四张前置页，导出并替换 frontmatter/ 中与配置值同名的 PDF。
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+\includepdf[pages=-,fitpaper=true,noautoscale=true,pagecommand={\thispagestyle{empty}}]{\thesisfront}
+\clearpage\hypersetup{pageanchor=true}\pagenumbering{Roman}
+\input{chapters/abstracts}
+\clearpage\tableofcontents
+\clearpage\pagenumbering{arabic}
+\input{chapters/introduction}
+\input{chapters/method}
+\input{chapters/conclusion}
+\unnumbered{致谢}
+［致谢正文。］
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{参考文献}
+\bibliographystyle{gbt7714-2005-numerical}
+\bibliography{references}
+\appendix
+\input{chapters/appendix}
+\end{document}

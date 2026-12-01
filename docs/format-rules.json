@@ -1,0 +1,156 @@
+{
+  "edition": "2026-12",
+  "scope": "杭州电子科技大学中文工科硕士、博士学位论文，含学术及专业学位封面",
+  "sources": {
+    "HDU311": "杭电研〔2012〕311号，第二部分按项编号",
+    "HDU33": "附件33 学位论文封面（2026版），第1页学术、第2页专业",
+    "HDU35": "附件35 中英文扉页、原创性声明和使用授权说明",
+    "HDU34": "附件34 格式规范性审查情况记载表",
+    "HDU15": "附件15 攻读博士硕士学位期间取得的研究成果",
+    "BATCH": "杭电研通〔2026〕49号，第3、5页",
+    "ZJU": "浙大研院〔2008〕17号，附件 2.2.1.2、2.2.2.1、2.1.9、2.1.10",
+    "PROJECT": "本项目采用的可调默认值"
+  },
+  "rules": [
+    {
+      "id": "front",
+      "source": "HDU33,HDU35",
+      "value": "按层次和类别选一张封面，随后为中文扉页、英文扉页和声明，均无页眉页码",
+      "word": "word/ 各整篇模板的前四节；official/ 附件33、35为学校原件",
+      "latex": "latex/profile.tex 选择 latex/frontmatter/ 下的四页 PDF"
+    },
+    {
+      "id": "paper",
+      "source": "HDU311 三(1),PROJECT",
+      "value": "A4纵向、双面；正文四边各30 mm，属于项目默认",
+      "word": "第5、6节 pgSz、pgMar",
+      "latex": "geometry"
+    },
+    {
+      "id": "frontfolio",
+      "source": "HDU311 二(1)",
+      "value": "摘要至目录大写罗马数字，正文阿拉伯数字从1连续到附录，居中",
+      "word": "sectPr/pgNumType；页脚 PAGE 域",
+      "latex": "main.tex pagenumbering；thesisstyle"
+    },
+    {
+      "id": "header",
+      "source": "HDU311 二(1)",
+      "value": "按层次写杭州电子科技大学硕士学位论文或杭州电子科技大学博士学位论文；宋体10.5磅，居中，页眉区距上边界20 mm",
+      "word": "后两节页眉和 pgMar/header",
+      "latex": "geometry、thesisstyle"
+    },
+    {
+      "id": "chapter",
+      "source": "HDU311 二(1,7)",
+      "value": "黑体16磅；居中，双倍行距，段前2行段后1行；正文数字章号",
+      "word": "标题 1、无编号章题、目录标题",
+      "latex": "chapterfont、ctexset/chapter"
+    },
+    {
+      "id": "subheadings",
+      "source": "HDU311 二(1,7)",
+      "value": "节14磅、小节12磅黑体靠左；四级12磅黑体加粗",
+      "word": "标题 2、3、4",
+      "latex": "ctexset/section 等"
+    },
+    {
+      "id": "body",
+      "source": "HDU311 二(5,7),ZJU 2.2.2.1",
+      "value": "中文宋体、西文 Times New Roman 12磅，固定行距20磅；首行2字",
+      "word": "论文正文",
+      "latex": "normalsize、parindent、afterindent"
+    },
+    {
+      "id": "abstract",
+      "source": "HDU311 一(一)4、二(5)",
+      "value": "硕士中文摘要一般约500字；博士800–1000字；英文内容对应；ABSTRACT为16磅Times New Roman粗体",
+      "word": "英文摘要标题、论文正文",
+      "latex": "chapters/abstracts.tex"
+    },
+    {
+      "id": "keyword",
+      "source": "HDU311 二(5)",
+      "value": "4至6个，逗号分隔，末项无标点，正文后空一行",
+      "word": "论文关键词及标签文字",
+      "latex": "keywords"
+    },
+    {
+      "id": "contents",
+      "source": "HDU311 二(6)",
+      "value": "目录列入摘要、章、节、致谢、参考文献和附录；正文条目12磅宋体/TNR",
+      "word": "TOC域、TOC 1/2/3",
+      "latex": "tableofcontents、tocdepth"
+    },
+    {
+      "id": "captions",
+      "source": "HDU311 二(8,9)",
+      "value": "图下表上，五号10.5磅宋体居中；章内点分编号",
+      "word": "论文题注、章标题书签 REF、SEQ",
+      "latex": "captionsetup、label/ref"
+    },
+    {
+      "id": "continuation",
+      "source": "HDU34 评价点⑤c,ZJU 2.2.1.2",
+      "value": "续页标“续表”和原表号，重复列标题；表名可按需保留",
+      "word": "重复标题行、分页后续表题",
+      "latex": "chapters/appendix.tex longtable"
+    },
+    {
+      "id": "equation",
+      "source": "HDU311 二(10)",
+      "value": "公式另起行居中、编号右对齐且分章；引用写式（章.序号）",
+      "word": "论文公式、OMML、REF",
+      "latex": "equation、ref"
+    },
+    {
+      "id": "citations",
+      "source": "HDU311 二(11)",
+      "value": "GB/T 7714-2005顺序编码；引用上标方括号",
+      "word": "论文文献；正文引用上标",
+      "latex": "gbt7714-2005-numerical.bst、natbib"
+    },
+    {
+      "id": "achievements",
+      "source": "HDU311 二(12),BATCH,HDU15",
+      "value": "定稿成果附录列论文及项目；盲审成果填写附件15六列表格",
+      "word": "无编号章题；official/附件15-在读期间研究成果.docx",
+      "latex": "chapters/appendix.tex；送审成果另填附件15"
+    },
+    {
+      "id": "extra",
+      "source": "ZJU 2.1.9、2.1.10",
+      "value": "可按专业需要整理插图、附表或符号清单",
+      "word": "附录A示例",
+      "latex": "chapters/appendix.tex"
+    },
+    {
+      "id": "print",
+      "source": "HDU311 三(1,2)",
+      "value": "硕士用纯白色、博士用淡蓝色无底纹封面纸，A4双面；详细摘要依规定单独装订",
+      "word": "导出后检查",
+      "latex": "导出后检查"
+    }
+  ],
+  "profiles": {
+    "doctor-academic": "word/杭电学术博士论文模板.docx",
+    "doctor-professional": "word/杭电专业博士论文模板.docx",
+    "master-academic": "word/杭电学术硕士论文模板.docx",
+    "master-professional": "word/杭电专业硕士论文模板.docx"
+  },
+  "proofreading": {
+    "guide": "docs/定稿检查.md",
+    "command": "python tools/proofread.py manuscript.pdf --json layout.json",
+    "page_index": "pdf_page 从 1 开始，printed_page 为页面印刷页码",
+    "codes": {
+      "R1": "引用域与未解编号",
+      "R2": "替代字符",
+      "P1": "疑似空页",
+      "P2": "页中大间隔",
+      "P3": "续文前的短页",
+      "F1": "页顶图题",
+      "T1": "页底表题",
+      "S1": "图表引用间距混用"
+    }
+  }
+}

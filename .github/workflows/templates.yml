@@ -1,0 +1,37 @@
+name: 检查论文模板
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - run: python -m pip install -r tools/requirements.txt
+      - run: python tools/maintain/verify_release.py
+
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 TeX Live
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-lang-chinese texlive-latex-extra texlive-bibtex-extra fonts-texgyre
+      - name: 编译四种学位配置
+        working-directory: latex
+        run: |
+          sed -i -e 's/SimSun/FandolSong-Regular.otf/g' -e 's/SimHei/FandolHei-Regular.otf/g' -e 's/Times New Roman/TeX Gyre Termes/g' fonts.tex
+          for profile in master-academic master-professional doctor-academic doctor-professional; do
+            sed -i "/thesisprofile/s/{[^}]*}/{$profile}/" profile.tex
+            latexmk -xelatex -recorder -Werror -interaction=nonstopmode -halt-on-error -outdir="$RUNNER_TEMP/$profile" main.tex
+            grep -F "frontmatter/$profile.pdf" "$RUNNER_TEMP/$profile/main.fls" > /dev/null
+          done
