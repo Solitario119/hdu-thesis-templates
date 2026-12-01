@@ -15,6 +15,6 @@
 
 在 [profile.tex](latex/profile.tex) 选学位类型，进入 `latex/` 运行 `latexmk -xelatex main.tex`。[字体、封面与编译说明](latex/README.md)
 
-[Word 预览](docs/previews/学术博士-Word.pdf) · [LaTeX 预览](docs/previews/学术博士-LaTeX.pdf) · [排版指南](docs/排版指南.md) · [定稿检查](docs/定稿检查.md)
+[Word 预览](docs/previews/学术博士-Word.pdf) · [LaTeX 预览](docs/previews/学术博士-LaTeX.pdf) · [写作与排版指南](docs/学位论文写作与排版指南.md)
 
 项目代码、原创样式和文档采用 [MIT 许可](LICENSE)。学校样张保留原有权利，出处见[学校格式文件](official/README.md)。

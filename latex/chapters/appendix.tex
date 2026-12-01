@@ -6,11 +6,13 @@
 \ctexset{chapter={name={附录,},number=\Alph{chapter}}}
 \chapter{符号与单位}
 % 表格增长时，表号和表头会随续页自动重复。
-\begin{longtable}{lll}
+\begingroup\thesistablefont
+\begin{longtable}{*{3}{Y{3}}}
 \caption{主要符号及单位}\label{tab:symbols}\\
 \toprule 符号 & 单位 & 含义\\\midrule\endfirsthead
 \multicolumn{3}{c}{续表\thetable\quad 主要符号及单位}\\
 \toprule 符号 & 单位 & 含义\\\midrule\endhead
 \bottomrule\endfoot
-$U$ & V & 电压\\ $I$ & A & 电流\\ $R$ & $\Omega$ & 电阻\\
+$U$ & V & 电压\\ $I$ & A & 电流\\ $R$ & Ω & 电阻\\
 \end{longtable}
+\endgroup

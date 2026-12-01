@@ -6,6 +6,7 @@
 \RequirePackage[left=30mm,right=30mm,top=30mm,bottom=30mm,headheight=13bp,headsep=4.8mm,footskip=12.5mm]{geometry}
 \input{fonts.tex}
 \RequirePackage{graphicx,pdfpages,amsmath,booktabs,longtable,caption,fancyhdr}
+\RequirePackage{array}
 \RequirePackage[titles]{tocloft}
 \RequirePackage[super,square,sort&compress]{natbib}
 \RequirePackage[unicode,hidelinks]{hyperref}
@@ -23,10 +24,15 @@
 \normalsize
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt}
+\setlength{\bibsep}{0pt}
+\AtBeginEnvironment{thebibliography}{\raggedright}
+\setlength{\intextsep}{6bp plus 2bp minus 1bp}
+\setlength{\floatsep}{6bp plus 2bp minus 1bp}
 \raggedbottom
 \newcommand{\chapterfont}{\normalfont\headinghei\headinglatin\fontsize{16bp}{32bp}\selectfont}
 \ctexset{chapter={name={,},number=\arabic{chapter},format=\centering\chapterfont,nameformat={},numberformat={},titleformat={},
-  aftername=\hspace{1em},afterindent=true,beforeskip=40bp,afterskip=20bp,fixskip=true},
+  % Word includes the bottom space of the double-spaced title line before the paragraph skip.
+  aftertitle=\rule[-24bp]{0pt}{24bp},aftername=\hspace{1em},afterindent=true,beforeskip=40bp,afterskip=20bp,fixskip=true},
   section={format=\raggedright\headinghei\headinglatin\fontsize{14bp}{20bp}\selectfont,
   afterindent=true,beforeskip=14bp,afterskip=7bp},subsection={format=\raggedright\headinghei\headinglatin\fontsize{12bp}{20bp}\selectfont,
   afterindent=true,beforeskip=12bp,afterskip=6bp},subsubsection={format=\raggedright\bfseries\headinghei\fontsize{12bp}{20bp}\selectfont}}
@@ -47,6 +53,10 @@
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
 \pagestyle{fancy}\thesisstyle
 \fancypagestyle{plain}{\thesisstyle}
+% Match the Chinese equation references and use upright Arabic digits.
+\def\tagform@#1{\maketag@@@{\normalfont（\ignorespaces#1\unskip）}}
+\newcommand{\thesistablefont}{\normalfont\fontsize{10.5bp}{20bp}\selectfont}
+\newcolumntype{Y}[1]{>{\centering\arraybackslash}p{\dimexpr\linewidth/#1-2\tabcolsep\relax}}
 \DeclareCaptionFont{thesiscaption}{\normalfont\fontsize{10.5bp}{16bp}\selectfont}
 \DeclareCaptionLabelFormat{hdu}{#1\kern0pt#2}
 \captionsetup{labelformat=hdu,font=thesiscaption,labelsep=quad,justification=centering}

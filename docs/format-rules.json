@@ -9,7 +9,9 @@
     "HDU15": "附件15 攻读博士硕士学位期间取得的研究成果",
     "BATCH": "杭电研通〔2026〕49号，第3、5页",
     "ZJU": "浙大研院〔2008〕17号，附件 2.2.1.2、2.2.2.1、2.1.9、2.1.10",
-    "PROJECT": "本项目采用的可调默认值"
+    "PROJECT": "本项目采用的可调默认值",
+    "ZJU-ENG": "浙江大学工学类研究生学术规范第43条第6项",
+    "SI": "BIPM SI Brochure 第9版 §5.4.3"
   },
   "rules": [
     {
@@ -98,8 +100,8 @@
     },
     {
       "id": "equation",
-      "source": "HDU311 二(10)",
-      "value": "公式另起行居中、编号右对齐且分章；引用写式（章.序号）",
+      "source": "HDU311 二(10),ZJU 2.2.1.2,PROJECT",
+      "value": "公式另起行居中、编号右对齐且分章；引用写式（章.序号）；模板将独立关系分别编号，同一长等式分行保留一个号",
       "word": "论文公式、OMML、REF",
       "latex": "equation、ref"
     },
@@ -107,7 +109,7 @@
       "id": "citations",
       "source": "HDU311 二(11)",
       "value": "GB/T 7714-2005顺序编码；引用上标方括号",
-      "word": "论文文献；正文引用上标",
+      "word": "论文文献；文后 SEQ 域、书签及正文上标 REF 域",
       "latex": "gbt7714-2005-numerical.bst、natbib"
     },
     {
@@ -130,6 +132,30 @@
       "value": "硕士用纯白色、博士用淡蓝色无底纹封面纸，A4双面；详细摘要依规定单独装订",
       "word": "导出后检查",
       "latex": "导出后检查"
+    },
+    {
+      "id": "abbreviation",
+      "source": "ZJU-ENG,PROJECT",
+      "value": "新术语释义，术语及符号全文统一；项目在中文摘要、英文摘要及正文各自首次使用时定义，原始题名除外",
+      "check": "分别记录三个部分的首次出现、定义及页码；对照图例"
+    },
+    {
+      "id": "bibliography-display",
+      "source": "HDU311 二(11),PROJECT",
+      "value": "普通期刊和会议采用正式全称；普通正式出版物统一省略 DOI、URL，源库保留 DOI；在线材料保留类型、可获得地址及相应日期",
+      "check": "按载体分组，再比较同刊或同会议的拼写、卷期页、文章号及链接"
+    },
+    {
+      "id": "quantity",
+      "source": "SI,PROJECT",
+      "value": "量值和单位间留空，平面角符号除外；量符号斜体、单位正体",
+      "check": "比对公式、正文、表头和坐标轴，排除源代码与原文题名"
+    },
+    {
+      "id": "object-spelling",
+      "source": "HDU311 二(8–10),PROJECT",
+      "value": "正文写图2.1、表2.1、式（2.1）；题注号与题名隔一个中文字位",
+      "check": "从源文件检索半角和全角空格，对照实际 PDF"
     }
   ],
   "profiles": {
@@ -139,7 +165,7 @@
     "master-professional": "word/杭电专业硕士论文模板.docx"
   },
   "proofreading": {
-    "guide": "docs/定稿检查.md",
+    "guide": "docs/学位论文写作与排版指南.md",
     "command": "python tools/proofread.py manuscript.pdf --json layout.json",
     "page_index": "pdf_page 从 1 开始，printed_page 为页面印刷页码",
     "codes": {
@@ -150,7 +176,8 @@
       "P3": "续文前的短页",
       "F1": "页顶图题",
       "T1": "页底表题",
-      "S1": "图表引用间距混用"
+      "S1": "图表引用间距混用",
+      "B1": "同类普通期刊或会议条目 DOI 或 URL 显示混用"
     }
   }
 }

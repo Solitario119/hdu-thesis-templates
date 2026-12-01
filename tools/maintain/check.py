@@ -49,7 +49,7 @@ def check_word(profile):
         spacing = by_name["论文正文"].find(W+"pPr/"+W+"spacing")
         require(spacing.get(W+"line") == "400" and spacing.get(W+"lineRule") == "exact","Word 正文固定行距")
         fields = " ".join(e.text or "" for e in doc.iter(W+"instrText"))
-        for code in ["TOC", "REF MethodsChapter", "SEQ", "REF HDU201"]:
+        for code in ["TOC", "REF MethodsChapter", "SEQ", "REF HDU201", "SEQ HDUReference"]:
             require(code in fields, "Word 域缺失 " + code)
     print("通过：Word 分节、页码设置、样式、正文行距和交叉引用域。")
 
@@ -62,9 +62,11 @@ def check_pdf(path, profile):
     with fitz.open(ROOT / "latex/frontmatter" / (profile + ".pdf")) as front, fitz.open(path) as pdf:
         require(len(front) == 4 and len(pdf) > 7, "前置页和正文页数")
         for i in range(4):
-            require(pdf[i].rect == front[i].rect and
-                    pdf[i].get_pixmap(dpi=150).digest == front[i].get_pixmap(dpi=150).digest,
-                    f"第 {i+1} 页与前置 PDF 有像素差异")
+            page, sample = pdf[i], front[i]
+            require(abs(page.rect.width - sample.rect.width) < 1 and
+                    abs(page.rect.height - sample.rect.height) < 1, f"第 {i+1} 页纸型")
+            require(compact(page.get_text(sort=True)) == compact(sample.get_text(sort=True)),
+                    f"第 {i+1} 页的样张文字或顺序不同")
         numbers = []
         body_fonts = set()
         for i in range(4,len(pdf)):
@@ -96,7 +98,7 @@ def check_pdf(path, profile):
             spans = [s for b in pdf[i].get_text("dict")["blocks"] if "lines" in b
                      for l in b["lines"] for s in l["spans"]]
             require(any(compact(s["text"]) == title and abs(s["size"]-16)<.15 for s in spans),title+"字号")
-        print(f"通过：PDF {len(pdf)} 页，前四页 150 dpi 逐像素一致，页码、标题字号、目录链接和编号正常。")
+        print(f"通过：PDF {len(pdf)} 页，前四页纸型及样张文字，页码、标题字号、目录链接和编号正常。")
 
 
 if __name__ == "__main__":

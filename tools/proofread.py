@@ -52,6 +52,55 @@ def starts_chapter(rows):
     return bool(PAGE_TITLE.match(title.replace("　", " ").strip()))
 
 
+def bibliography_entries(layouts, start):
+    """Read numbered entries across wrapped lines and page breaks."""
+    active = False
+    entry = None
+    for i in range(start, len(layouts)):
+        rows = layouts[i][0]
+        for _, value, size in rows:
+            title = "".join(value.split())
+            if title == "参考文献" and size >= 14:
+                active = True
+                continue
+            if not active:
+                continue
+            if size >= 14 and (title.startswith(("附录", "作者在读期间", "致谢"))):
+                if entry:
+                    yield entry
+                return
+            label = re.match(r"^[\[［]\s*(\d+)\s*[\]］]", value)
+            if label:
+                if entry:
+                    yield entry
+                entry = (i, label[1], [])
+            if entry:
+                entry[2].append(value)
+    if entry:
+        yield entry
+
+
+def reference_findings(layouts, start):
+    groups = defaultdict(dict)
+    for page, number, lines in bibliography_entries(layouts, start):
+        text = "".join("".join(lines).split())
+        kind = re.search(r"[\[［]([JC])[\]］]", text, re.I)
+        if not kind:
+            continue
+        # DOI resolvers count as DOI display. A separate publisher URL counts as a URL.
+        doi = bool(re.search(r"10\.\d{4,9}/\S+", text, re.I))
+        urls = re.findall(r"https?://([^/\s]+?)(?:/|$)", text, re.I)
+        other_url = any(host.lower() not in {"doi.org", "dx.doi.org"} for host in urls)
+        for feature, present in (("DOI", doi), ("URL", other_url)):
+            group = groups[kind[1].upper(), feature]
+            group.setdefault(present, (page, number))
+    for (kind, feature), samples in groups.items():
+        if len(samples) == 2:
+            yes, no = samples[True], samples[False]
+            yield yes[0], (f"[{kind}] 条目 [{yes[1]}] 显示 {feature}，"
+                           f"[{no[1]}]（PDF 第 {no[0]+1} 页）未显示。核对载体及正文采用的著录方式。")
+
+
 def inspect(pdf, first_page=None):
     report, variants = [], defaultdict(dict)
     layouts = [layout(page) for page in pdf]
@@ -100,6 +149,9 @@ def inspect(pdf, first_page=None):
         if len(forms)>1:
             for style,(i,example,context) in forms.items():
                 add("S1",i,f"{group}号{style}，检索样例 {example} ｜ {context}")
+    if start is not None:
+        for page, note in reference_findings(layouts, start):
+            add("B1", page, note)
     report.sort(key=lambda hit:(hit["pdf_page"],hit["id"]))
     return {"pages":len(pdf),"body_from_pdf_page":None if start is None else start+1,"findings":report}
 

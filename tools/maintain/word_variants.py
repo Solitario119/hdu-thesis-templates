@@ -72,7 +72,7 @@ def form_text(element):
     return "".join(node.text or "" for node in element.iter(W+"t"))
 
 
-def professional_spacing(fields, title_table, info_table):
+def professional_spacing(fields, info_table):
     # Preserve the measured single-page layout when the second official form is used alone.
     spacer = fields[1].find(".//"+W+"spacing")
     spacer.set(W+"line", "20")
@@ -84,6 +84,10 @@ def professional_spacing(fields, title_table, info_table):
     for height in info_table.iter(W+"trHeight"):
         height.set(W+"val", "635")
         height.set(W+"hRule", "atLeast")
+
+
+def keep_title_label_together(title_table):
+    # The official first cell fits the label when its side padding is reduced.
     cell = title_table.find(".//"+W+"tcPr")
     margins = ET.SubElement(cell, W+"tcMar")
     for side in ("left", "right"):
@@ -110,9 +114,10 @@ def cover_for(official, profile):
     for node in body.iter(W+"t"):
         if node.text:
             node.text = node.text.replace("硕/博", "硕" if profile.startswith("master-") else "博")
+    title_table = next(n for n in selection if n.tag == W+"tbl" and "论文题目" in form_text(n))
+    keep_title_label_together(title_table)
     if professional:
-        title_table = next(n for n in selection if n.tag == W+"tbl" and "论文题目" in form_text(n))
-        professional_spacing(selection, title_table, selection[-1])
+        professional_spacing(selection, selection[-1])
     package["word/document.xml"] = xml(root)
     return package
 
